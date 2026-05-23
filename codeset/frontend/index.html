@@ -11,6 +11,7 @@
         학과: <input type="text" id="department"><br>
         학년: <input type="text" id="grade"><br>
         <input type="button" id="registerStudentBtn" value="학생 등록">
+        <div id="studentResult"></div>
     </div>
 
     <hr>
@@ -29,5 +30,27 @@
     <h2>성적 조회</h2>
     <!-- 성적 조회 결과 영역 (5단계에서 연동) -->
     <div id="resultArea"></div>
+    <script src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <script>
+        // 학생 등록 버튼 클릭 이벤트
+        $("#registerStudentBtn").click(function() {
+            var data = {
+                studentId: $("#studentId").val(),
+                name: $("#studentName").val(),
+                department: $("#department").val(),
+                grade: Number($("#grade").val())
+            };
+
+            $.ajax({
+                url: "/student/register",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(data),
+                success: function(result) {
+                    $("#studentResult").text("결과: " + result);
+                }
+            });
+        });
+    </script>
 </body>
 </html>
