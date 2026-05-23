@@ -10,6 +10,9 @@
     <!-- 외부 프로퍼티 파일 로드 -->
     <context:property-placeholder location="classpath:db.properties" />
 
+    <!-- 어노테이션 기반 빈 등록 설정 (@Component, @Service, @Repository, @Controller 등) -->
+    <context:component-scan base-package="com.grade.pjt" />
+
     <!-- DataSource 설정 -->
     <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
         <property name="driverClassName" value="${db.driverClass}" />
