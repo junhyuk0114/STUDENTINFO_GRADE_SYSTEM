@@ -64,13 +64,26 @@ public class ScoreService {
                 
                 gradeVO.setTotalScore(total);
                 gradeVO.setAverageScore(Math.round(avg * 100.0) / 100.0); // 소수점 둘째자리까지
+                gradeVO.setGrade(calculateGrade(avg));
             } else {
                 gradeVO.setTotalScore(0);
                 gradeVO.setAverageScore(0.0);
+                gradeVO.setGrade("F");
             }
             grades.add(gradeVO);
         }
 
         return grades;
+    }
+
+    /**
+     * 평균 점수에 따른 등급 산출 (A~F)
+     */
+    private String calculateGrade(double avg) {
+        if (avg >= 90) return "A";
+        else if (avg >= 80) return "B";
+        else if (avg >= 70) return "C";
+        else if (avg >= 60) return "D";
+        else return "F";
     }
 }
