@@ -1,0 +1,18 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: grade_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grade_system
+      MYSQL_USER: grade_user
+      MYSQL_PASSWORD: grade_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

@@ -1,2 +1,4 @@
 .env
-./codeset/database/*.sql
+codeset/database/*.sql
+codeset/backend/src/main/resources/db.properties
+codeset/backend/target/
