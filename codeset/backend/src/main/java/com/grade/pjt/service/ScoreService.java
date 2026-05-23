@@ -1,5 +1,6 @@
 package com.grade.pjt.service;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.grade.pjt.dao.ScoreDAO;
@@ -20,5 +21,12 @@ public class ScoreService {
     public boolean registerScore(ScoreVO score) {
         int result = scoreDAO.insertScore(score);
         return result > 0;
+    }
+
+    /**
+     * 전체 성적 목록을 가져옵니다.
+     */
+    public List<ScoreVO> getAllScores() {
+        return scoreDAO.selectAllScores();
     }
 }

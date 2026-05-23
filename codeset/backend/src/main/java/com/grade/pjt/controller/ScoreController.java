@@ -1,5 +1,6 @@
 package com.grade.pjt.controller;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,5 +31,14 @@ public class StudentScoreController {
         } else {
             return "FAIL";
         }
+    }
+
+    /**
+     * 성적 목록 조회 API
+     * GET /score/list
+     */
+    @RequestMapping(value = "/list", method = RequestMethod.GET)
+    public List<ScoreVO> getScoreList() {
+        return scoreService.getAllScores();
     }
 }

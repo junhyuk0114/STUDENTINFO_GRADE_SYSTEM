@@ -1,7 +1,9 @@
 package com.grade.pjt.dao;
 
+import java.util.List;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import com.grade.pjt.model.ScoreVO;
@@ -28,5 +30,13 @@ public class ScoreDAO {
                 score.getStudentId(), 
                 score.getSubject(), 
                 score.getScore());
+    }
+
+    /**
+     * 전체 성적 목록을 조회합니다.
+     */
+    public List<ScoreVO> selectAllScores() {
+        String sql = "SELECT * FROM scores";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<ScoreVO>(ScoreVO.class));
     }
 }
