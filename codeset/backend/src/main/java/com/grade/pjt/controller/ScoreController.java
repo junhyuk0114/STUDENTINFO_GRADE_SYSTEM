@@ -23,7 +23,7 @@ import com.grade.pjt.service.ScoreService;
  */
 @RestController
 @RequestMapping("/score")
-public class StudentScoreController {
+public class ScoreController {
 
     /** 비즈니스 로직은 ScoreService에 위임합니다. */
     @Autowired
