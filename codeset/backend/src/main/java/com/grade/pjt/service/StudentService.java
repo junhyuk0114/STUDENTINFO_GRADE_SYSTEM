@@ -1,5 +1,6 @@
 package com.grade.pjt.service;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.grade.pjt.dao.StudentDAO;
@@ -20,5 +21,12 @@ public class StudentService {
     public boolean registerStudent(StudentVO student) {
         int result = studentDAO.insertStudent(student);
         return result > 0;
+    }
+
+    /**
+     * 전체 학생 목록을 가져옵니다.
+     */
+    public List<StudentVO> getAllStudents() {
+        return studentDAO.selectAllStudents();
     }
 }

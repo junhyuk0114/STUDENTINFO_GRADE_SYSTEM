@@ -1,7 +1,9 @@
 package com.grade.pjt.dao;
 
+import java.util.List;
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import com.grade.pjt.model.StudentVO;
@@ -29,5 +31,13 @@ public class StudentDAO {
                 student.getName(), 
                 student.getDepartment(), 
                 student.getGrade());
+    }
+
+    /**
+     * 전체 학생 목록을 조회합니다.
+     */
+    public List<StudentVO> selectAllStudents() {
+        String sql = "SELECT * FROM students";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<StudentVO>(StudentVO.class));
     }
 }
