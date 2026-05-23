@@ -33,8 +33,21 @@
     <!-- 성적 조회 결과 영역 -->
     <div id="resultArea"></div>
     <script>
-        // 학생 등록 버튼 클릭 이벤트
+        /*
+         * fetch() API 사용법 요약:
+         *   fetch(URL, 옵션)
+         *     .then(function(response) { ... }) ← 서버 응답을 받은 뒤 실행
+         *     .then(function(data) { ... })      ← 응답을 파싱한 뒤 실행
+         *
+         * POST 요청 시에는 body에 JSON.stringify(data)로 객체를 문자열로 변환해서 전송합니다.
+         * GET  요청 시에는 body 없이 URL만 넣으면 됩니다.
+         */
+
+        // ===== 학생 등록 버튼 클릭 이벤트 =====
         document.getElementById("registerStudentBtn").addEventListener("click", function() {
+
+            // 입력 폼에서 값을 읽어 객체로 만듭니다.
+            // grade는 Number()로 감싸서 숫자 타입으로 변환합니다. (백엔드 VO의 int grade에 맞춤)
             var data = {
                 studentId: document.getElementById("studentId").value,
                 name: document.getElementById("studentName").value,
@@ -42,24 +55,29 @@
                 grade: Number(document.getElementById("grade").value)
             };
 
+            // POST /student/register 로 JSON 데이터를 전송합니다.
             fetch("/student/register", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data)
+                headers: { "Content-Type": "application/json" }, // 보내는 데이터가 JSON임을 명시
+                body: JSON.stringify(data)                        // 객체를 JSON 문자열로 변환
             })
-            .then(function(response) { return response.text(); })
+            .then(function(response) { return response.text(); }) // 응답 바디를 텍스트로 읽습니다.
             .then(function(result) {
+                // result는 백엔드가 반환한 "SUCCESS" 또는 "FAIL" 문자열입니다.
                 document.getElementById("studentResult").innerText = "결과: " + result;
             });
         });
-        // 성적 등록 버튼 클릭 이벤트
+
+        // ===== 성적 등록 버튼 클릭 이벤트 =====
         document.getElementById("registerScoreBtn").addEventListener("click", function() {
+
             var data = {
                 studentId: document.getElementById("scoreStudentId").value,
                 subject: document.getElementById("subject").value,
-                score: Number(document.getElementById("score").value)
+                score: Number(document.getElementById("score").value) // 점수도 숫자로 변환
             };
 
+            // POST /score/register 로 성적 데이터를 전송합니다.
             fetch("/score/register", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -70,15 +88,22 @@
                 document.getElementById("scoreResult").innerText = "결과: " + result;
             });
         });
-        // 성적 조회 버튼 클릭 이벤트
+
+        // ===== 성적 조회 버튼 클릭 이벤트 =====
         document.getElementById("getGradesBtn").addEventListener("click", function() {
+
+            // GET /score/grades 를 호출합니다. (옵션 없이 URL만 넣으면 GET 요청입니다.)
             fetch("/score/grades")
-            .then(function(response) { return response.json(); })
+            .then(function(response) { return response.json(); }) // JSON 배열로 파싱합니다.
             .then(function(grades) {
+                // grades는 GradeVO 객체 배열입니다.
+                // 예: [{ studentName:"홍길동", totalScore:253, averageScore:84.33, grade:"B" }, ...]
                 var html = "";
                 for (var i = 0; i < grades.length; i++) {
                     var g = grades[i];
-                    html += g.studentName + " | 총점: " + g.totalScore + " | 평균: " + g.averageScore + " | 등급: " + g.grade + "<br>";
+                    // 각 학생의 요약 정보를 한 줄씩 화면에 표시합니다.
+                    html += g.studentName + " | 총점: " + g.totalScore
+                          + " | 평균: " + g.averageScore + " | 등급: " + g.grade + "<br>";
                 }
                 document.getElementById("resultArea").innerHTML = html;
             });

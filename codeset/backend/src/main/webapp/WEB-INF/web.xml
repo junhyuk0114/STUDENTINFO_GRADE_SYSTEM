@@ -5,7 +5,12 @@
          http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
 
-    <!-- 한글 인코딩 필터 -->
+    <!--
+        [한글 인코딩 필터]
+        모든 요청과 응답의 문자 인코딩을 UTF-8로 강제 설정합니다.
+        이 필터가 없으면 한글 이름이나 학과명이 DB에 깨져서 저장될 수 있습니다.
+        url-pattern을 /* 로 설정해 모든 URL에 적용되도록 합니다.
+    -->
     <filter>
         <filter-name>encodingFilter</filter-name>
         <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
@@ -13,6 +18,7 @@
             <param-name>encoding</param-name>
             <param-value>UTF-8</param-value>
         </init-param>
+        <!-- forceEncoding: 이미 인코딩이 설정돼 있어도 강제로 UTF-8로 덮어씁니다. -->
         <init-param>
             <param-name>forceEncoding</param-name>
             <param-value>true</param-value>
@@ -23,7 +29,17 @@
         <url-pattern>/*</url-pattern>
     </filter-mapping>
 
-    <!-- Spring MVC DispatcherServlet -->
+    <!--
+        [Spring MVC DispatcherServlet]
+        Spring MVC의 핵심 진입점입니다.
+        모든 HTTP 요청(/)을 이 서블릿이 받아서 알맞은 Controller에 전달합니다.
+
+        contextConfigLocation: Spring 설정 파일 위치를 지정합니다.
+        (applicationContext.xml에 DataSource, 빈 스캔 설정이 있습니다.)
+
+        load-on-startup: 1로 설정하면 서버 시작 시 즉시 초기화합니다.
+        (0이나 없으면 첫 번째 요청이 들어올 때 초기화 → 첫 응답이 느려집니다.)
+    -->
     <servlet>
         <servlet-name>dispatcher</servlet-name>
         <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
