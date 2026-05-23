@@ -1,3 +1,5 @@
+version: "3.8"
+
 services:
   db:
     image: mysql:8.0
@@ -13,6 +15,22 @@ services:
     volumes:
       - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
       - db_data:/var/lib/mysql
+
+  backend:
+    build: ./codeset/backend
+    container_name: grade_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./codeset/frontend
+    container_name: grade_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
 
 volumes:
   db_data:
