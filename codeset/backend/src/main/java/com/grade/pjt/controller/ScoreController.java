@@ -1,0 +1,34 @@
+package com.grade.pjt.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+import com.grade.pjt.model.ScoreVO;
+import com.grade.pjt.service.ScoreService;
+
+/**
+ * 성적 관련 API 요청을 처리하는 Controller
+ */
+@RestController
+@RequestMapping("/score")
+public class StudentScoreController {
+
+    @Autowired
+    private ScoreService scoreService;
+
+    /**
+     * 성적 등록 API
+     * POST /score/register
+     */
+    @RequestMapping(value = "/register", method = RequestMethod.POST)
+    public String registerScore(@RequestBody ScoreVO score) {
+        boolean isSuccess = scoreService.registerScore(score);
+        if (isSuccess) {
+            return "SUCCESS";
+        } else {
+            return "FAIL";
+        }
+    }
+}
