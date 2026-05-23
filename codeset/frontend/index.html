@@ -23,6 +23,7 @@
         과목명: <input type="text" id="subject"><br>
         점수: <input type="text" id="score"><br>
         <input type="button" id="registerScoreBtn" value="성적 등록">
+        <div id="scoreResult"></div>
     </div>
 
     <hr>
@@ -48,6 +49,24 @@
             .then(function(response) { return response.text(); })
             .then(function(result) {
                 document.getElementById("studentResult").innerText = "결과: " + result;
+            });
+        });
+        // 성적 등록 버튼 클릭 이벤트
+        document.getElementById("registerScoreBtn").addEventListener("click", function() {
+            var data = {
+                studentId: document.getElementById("scoreStudentId").value,
+                subject: document.getElementById("subject").value,
+                score: Number(document.getElementById("score").value)
+            };
+
+            fetch("/score/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+            .then(function(response) { return response.text(); })
+            .then(function(result) {
+                document.getElementById("scoreResult").innerText = "결과: " + result;
             });
         });
     </script>
