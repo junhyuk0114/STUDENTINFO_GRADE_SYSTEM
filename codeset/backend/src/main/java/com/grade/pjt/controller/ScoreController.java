@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+import com.grade.pjt.model.GradeVO;
 import com.grade.pjt.model.ScoreVO;
 import com.grade.pjt.service.ScoreService;
 
@@ -40,5 +41,14 @@ public class StudentScoreController {
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public List<ScoreVO> getScoreList() {
         return scoreService.getAllScores();
+    }
+
+    /**
+     * 학생별 성적 요약 조회 API (총점, 평균, 등급)
+     * GET /score/grades
+     */
+    @RequestMapping(value = "/grades", method = RequestMethod.GET)
+    public List<GradeVO> getStudentGrades() {
+        return scoreService.getAllStudentGrades();
     }
 }

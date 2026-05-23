@@ -29,7 +29,8 @@
     <hr>
 
     <h2>성적 조회</h2>
-    <!-- 성적 조회 결과 영역 (5단계에서 연동) -->
+    <input type="button" id="getGradesBtn" value="성적 조회">
+    <!-- 성적 조회 결과 영역 -->
     <div id="resultArea"></div>
     <script>
         // 학생 등록 버튼 클릭 이벤트
@@ -67,6 +68,19 @@
             .then(function(response) { return response.text(); })
             .then(function(result) {
                 document.getElementById("scoreResult").innerText = "결과: " + result;
+            });
+        });
+        // 성적 조회 버튼 클릭 이벤트
+        document.getElementById("getGradesBtn").addEventListener("click", function() {
+            fetch("/score/grades")
+            .then(function(response) { return response.json(); })
+            .then(function(grades) {
+                var html = "";
+                for (var i = 0; i < grades.length; i++) {
+                    var g = grades[i];
+                    html += g.studentName + " | 총점: " + g.totalScore + " | 평균: " + g.averageScore + " | 등급: " + g.grade + "<br>";
+                }
+                document.getElementById("resultArea").innerHTML = html;
             });
         });
     </script>
