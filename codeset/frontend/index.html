@@ -30,25 +30,24 @@
     <h2>성적 조회</h2>
     <!-- 성적 조회 결과 영역 (5단계에서 연동) -->
     <div id="resultArea"></div>
-    <script src="http://code.jquery.com/jquery-latest.min.js"></script>
     <script>
         // 학생 등록 버튼 클릭 이벤트
-        $("#registerStudentBtn").click(function() {
+        document.getElementById("registerStudentBtn").addEventListener("click", function() {
             var data = {
-                studentId: $("#studentId").val(),
-                name: $("#studentName").val(),
-                department: $("#department").val(),
-                grade: Number($("#grade").val())
+                studentId: document.getElementById("studentId").value,
+                name: document.getElementById("studentName").value,
+                department: document.getElementById("department").value,
+                grade: Number(document.getElementById("grade").value)
             };
 
-            $.ajax({
-                url: "/student/register",
-                type: "POST",
-                contentType: "application/json",
-                data: JSON.stringify(data),
-                success: function(result) {
-                    $("#studentResult").text("결과: " + result);
-                }
+            fetch("/student/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+            .then(function(response) { return response.text(); })
+            .then(function(result) {
+                document.getElementById("studentResult").innerText = "결과: " + result;
             });
         });
     </script>
