@@ -1,0 +1,23 @@
+# DB 접속 정보 설정 파일 예시
+# 이 파일을 복사해서 db.properties 이름으로 저장한 뒤 값을 채워주세요.
+# db.properties 는 .gitignore 에 등록되어 있어 git에 올라가지 않습니다.
+
+# -----------------------------------------------
+# Docker로 실행할 때는 이 파일을 직접 만들 필요 없습니다.
+# Dockerfile이 빌드 시 자동으로 생성합니다.
+# -----------------------------------------------
+
+# -----------------------------------------------
+# 로컬에서 직접 실행할 때 (Docker 없이) 아래 값을 채워주세요.
+# host 자리에는 localhost 를 사용합니다.
+# -----------------------------------------------
+
+db.driverClass=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://{host}:3306/{database}?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+db.username={DB 사용자명}
+db.password={DB 비밀번호}
+
+# 이 프로젝트의 실제 값 예시:
+# db.url=jdbc:mysql://localhost:3306/grade_system?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+# db.username=grade_user
+# db.password=grade_password
